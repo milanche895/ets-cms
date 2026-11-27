@@ -9,6 +9,7 @@ type ImageCardProps = {
 export function ImageCard({ src, alt }: ImageCardProps) {
   return (
     <Box
+      className="zoom-host zoom-media"
       sx={{
         position: "relative",
         aspectRatio: "4 / 3",

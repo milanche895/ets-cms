@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { AppIcon } from "@/components/common/AppIcon";
 import { CardLink } from "@/components/common/CardLink";
 import { Section } from "@/components/common/Section";
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import type { Activity } from "@/types/content";
 
@@ -27,8 +28,9 @@ export function Competitions({ activities }: { activities: Activity[] }) {
         action={{ href: "/projekti", label: "Пројекти ученика" }}
       />
       <Grid container spacing={2.5}>
-        {activities.map((activity) => (
+        {activities.map((activity, index) => (
           <Grid key={activity.id} size={{ xs: 12, md: 6 }}>
+            <Reveal fullHeight delay={(index % 2) * 0.12}>
             <Card sx={{ height: "100%" }}>
               <CardLink href={destinations[activity.id] ?? "/vesti"}>
                 <CardContent sx={{ display: "flex", gap: 2, p: 2.5 }}>
@@ -55,6 +57,7 @@ export function Competitions({ activities }: { activities: Activity[] }) {
                 </CardContent>
               </CardLink>
             </Card>
+            </Reveal>
           </Grid>
         ))}
       </Grid>

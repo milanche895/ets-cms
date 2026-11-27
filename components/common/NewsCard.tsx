@@ -13,6 +13,7 @@ type NewsCardProps = {
 export function NewsCard({ article, dateLabel }: NewsCardProps) {
   return (
     <Box
+      className="zoom-host"
       sx={{
         height: "100%",
         display: "flex",
@@ -31,7 +32,7 @@ export function NewsCard({ article, dateLabel }: NewsCardProps) {
         },
       }}
     >
-      <Box sx={{ position: "relative", height: 190 }}>
+      <Box className="zoom-media" sx={{ position: "relative", height: 190, overflow: "hidden" }}>
         {article.featuredImage ? (
           article.featuredImage.startsWith("http") ? (
             <Box component="img" src={article.featuredImage} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover" }} />

@@ -10,10 +10,10 @@ import { interactiveCardSx } from "@/theme/styles";
 
 export function ProgramCard({ program }: { program: Program }) {
   return (
-    <Card sx={{ ...interactiveCardSx, display: "flex", flexDirection: "column" }}>
+    <Card className="zoom-host" sx={{ ...interactiveCardSx, display: "flex", flexDirection: "column" }}>
       <CardLink href={`/obrazovni-profili/${program.slug}`}>
         <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-          <Box sx={{ position: "relative", height: 160 }}>
+          <Box className="zoom-media" sx={{ position: "relative", height: 160, overflow: "hidden" }}>
             <Image
               src={program.image}
               alt={program.imageAlt}

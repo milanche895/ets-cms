@@ -5,13 +5,15 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { AppIcon } from "@/components/common/AppIcon";
 import { CardLink } from "@/components/common/CardLink";
+import { Reveal } from "@/components/motion/Reveal";
 import type { QuickLink } from "@/types/content";
 
 export function QuickLinks({ links }: { links: QuickLink[] }) {
   return (
     <Grid container spacing={2}>
-      {links.map((link) => (
+      {links.map((link, index) => (
         <Grid key={link.href} size={{ xs: 12, sm: 6, lg: 3 }}>
+          <Reveal fullHeight delay={0.5 + index * 0.1}>
           <Card sx={{ height: "100%" }}>
             <CardLink href={link.href}>
               <CardContent sx={{ p: 2.5 }}>
@@ -38,6 +40,7 @@ export function QuickLinks({ links }: { links: QuickLink[] }) {
               </CardContent>
             </CardLink>
           </Card>
+          </Reveal>
         </Grid>
       ))}
     </Grid>

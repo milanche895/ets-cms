@@ -2,6 +2,8 @@ import Box from "@mui/material/Box";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getMainNavigation } from "@/services/navigation";
 import { getSearchEntries } from "@/services/search";
 import { getSiteSettings } from "@/services/site";
@@ -17,6 +19,8 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <SmoothScroll />
+      <PageTransition />
       <Header site={site} navigation={navigation} searchEntries={searchEntries} />
       <Box component="main" id="sadrzaj" sx={{ flex: 1 }}>
         {children}

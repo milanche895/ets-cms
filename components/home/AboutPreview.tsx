@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { Section } from "@/components/common/Section";
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import type { SiteSettings } from "@/types/content";
 
@@ -30,13 +31,15 @@ export function AboutPreview({ site }: { site: SiteSettings }) {
           ))}
         </Box>
         <Box sx={{ display: "grid", gap: 1.5 }}>
-          {site.aboutFacts.map((fact) => (
-            <Box key={fact.label} sx={{ bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: 2, p: 2 }}>
+          {site.aboutFacts.map((fact, index) => (
+            <Reveal key={fact.label} delay={index * 0.1}>
+            <Box sx={{ bgcolor: "background.paper", border: 1, borderColor: "divider", borderRadius: 2, p: 2 }}>
               <Typography variant="overline" color="secondary">
                 {fact.label}
               </Typography>
               <Typography sx={{ fontWeight: 700 }}>{fact.value}</Typography>
             </Box>
+            </Reveal>
           ))}
         </Box>
       </Box>
