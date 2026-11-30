@@ -50,9 +50,6 @@ export default async function AboutPage() {
           <LinkButton href="/projekti" variant="outlined">
             Пројекти ученика
           </LinkButton>
-          <LinkButton href="/vesti?kategorija=projekti" variant="outlined">
-            Вести о пројектима
-          </LinkButton>
           <LinkButton href="/vesti?kategorija=takmicenja" variant="outlined">
             Такмичења
           </LinkButton>

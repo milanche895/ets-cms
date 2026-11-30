@@ -7,20 +7,20 @@ import { Hero } from "@/components/home/Hero";
 import { LatestNews } from "@/components/home/LatestNews";
 import { Programs } from "@/components/home/Programs";
 import { QuickLinks } from "@/components/home/QuickLinks";
-import { getActivities } from "@/services/activities";
 import { getLatestArticles } from "@/services/articles";
+import { getTopCategories } from "@/services/categories";
 import { getGalleryPreview } from "@/services/gallery";
 import { getQuickLinks } from "@/services/navigation";
 import { getPrograms } from "@/services/programs";
 import { getSiteSettings } from "@/services/site";
 
 export default async function HomePage() {
-  const [site, links, articles, programs, activities, gallery] = await Promise.all([
+  const [site, links, articles, programs, topCategories, gallery] = await Promise.all([
     getSiteSettings(),
     getQuickLinks(),
     getLatestArticles(3),
     getPrograms(),
-    getActivities(),
+    getTopCategories(6),
     getGalleryPreview(6),
   ]);
 
@@ -34,7 +34,7 @@ export default async function HomePage() {
       </Box>
       <LatestNews articles={articles} />
       <Programs programs={programs} />
-      <Competitions activities={activities} />
+      <Competitions categories={topCategories} />
       <GalleryPreview items={gallery} />
       <AboutPreview site={site} />
     </>

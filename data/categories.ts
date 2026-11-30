@@ -20,12 +20,6 @@ export const categories: Category[] = [
     "description": "Ученички радови и вежбе из програмирања."
   },
   {
-    "id": "projekti",
-    "name": "Пројекти",
-    "slug": "projekti",
-    "description": "Ученички и наставни пројекти."
-  },
-  {
     "id": "takmicenja",
     "name": "Такмичења",
     "slug": "takmicenja",

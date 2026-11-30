@@ -83,9 +83,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <LinkButton href="/projekti" variant="outlined">
                 Сви пројекти
               </LinkButton>
-              <LinkButton href="/vesti?kategorija=projekti" variant="outlined">
-                Вести о пројектима
-              </LinkButton>
             </Box>
           </Box>
         </Box>

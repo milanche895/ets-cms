@@ -69,11 +69,28 @@ export default async function UnionPage() {
           <ContentText content={profile.about} />
           {profile.logo ? (
             <Box
-              component="img"
-              src={profile.logo}
-              alt=""
-              sx={{ width: "100%", maxWidth: 280, maxHeight: 180, objectFit: "contain", justifySelf: { md: "end" } }}
-            />
+              sx={{
+                bgcolor: "primary.main",
+                borderRadius: 3,
+                p: { xs: 2.5, md: 3 },
+                display: "grid",
+                gap: 2,
+                justifyItems: "center",
+                justifySelf: { md: "end" },
+                width: "100%",
+                maxWidth: 340,
+              }}
+            >
+              <Box component="img" src={profile.logo} alt={profile.name} sx={{ width: "100%", maxWidth: 240, objectFit: "contain" }} />
+              {profile.affiliation.includes("образовања Србије") ? (
+                <Box
+                  component="img"
+                  src="/images/school/sindikatOBRAZOVANJA.png"
+                  alt="Синдикат образовања Србије"
+                  sx={{ width: "100%", maxWidth: 200, objectFit: "contain", borderTop: 1, borderColor: "rgba(255,255,255,0.25)", pt: 2 }}
+                />
+              ) : null}
+            </Box>
           ) : null}
         </Box>
       </Section>

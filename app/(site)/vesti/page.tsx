@@ -19,7 +19,7 @@ type NewsPageProps = {
   searchParams: Promise<{ kategorija?: string }>;
 };
 
-const categoryOrder = ["aktuelnosti", "projekti", "takmicenja", "robotika", "programiranje", "tehnologija"];
+const categoryOrder = ["aktuelnosti", "takmicenja", "sport", "robotika", "programiranje", "tehnologija", "edukativne-posete", "manifestacije"];
 
 function inCategory(article: Article, slug: string, id: string) {
   return article.categorySlug === slug || article.categoryId === slug || article.categoryId === id;

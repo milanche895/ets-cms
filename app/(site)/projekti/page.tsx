@@ -19,11 +19,6 @@ export default async function ProjectsPage() {
     <>
       <PageHeader title="Наши пројекти" subtitle="Трајни радови ученика. Нова обавештења о пројектима стоје у Актуелном." />
       <Section>
-        <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2.5 }}>
-          <LinkButton href="/vesti?kategorija=projekti" variant="outlined">
-            Вести о пројектима
-          </LinkButton>
-        </Box>
         <Grid container spacing={2.5}>
           {projects.map((project) => (
             <Grid key={project.id} size={{ xs: 12, sm: 6, lg: 3 }}>
