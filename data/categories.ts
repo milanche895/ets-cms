@@ -36,5 +36,23 @@ export const categories: Category[] = [
     "name": "Технологија",
     "slug": "tehnologija",
     "description": "Технички радови и примена у настави."
+  },
+  {
+    "id": "edukativne-posete",
+    "name": "Едукативне посете",
+    "slug": "edukativne-posete",
+    "description": "Посете, излети и обиласци које организује школа."
+  },
+  {
+    "id": "sport",
+    "name": "Спорт",
+    "slug": "sport",
+    "description": "Спортски турнири и такмичења ученика."
+  },
+  {
+    "id": "manifestacije",
+    "name": "Манифестације",
+    "slug": "manifestacije",
+    "description": "Школске приредбе, славе и обележавања значајних датума."
   }
 ];
