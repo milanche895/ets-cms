@@ -14,9 +14,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SchoolLogo } from "@/components/common/SchoolLogo";
+import { SoonBadge } from "@/components/common/SoonBadge";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { SearchDialog } from "@/components/layout/SearchDialog";
 import { ScriptToggle } from "@/components/script/ScriptToggle";
+import { isComingSoon } from "@/lib/coming-soon";
 import { phoneHref } from "@/lib/format";
 import type { NavItem, SearchEntry, SiteSettings } from "@/types/content";
 
@@ -130,6 +132,19 @@ export function Header({ site, navigation, searchEntries }: HeaderProps) {
             }}
           >
             {navigation.map((item) => {
+              if (isComingSoon(item.href)) {
+                return (
+                  <Button
+                    key={item.href}
+                    disabled
+                    color="inherit"
+                    sx={{ fontWeight: 600, fontSize: "0.92rem", px: 1, minWidth: 0, whiteSpace: "nowrap" }}
+                  >
+                    {item.label}
+                    <SoonBadge />
+                  </Button>
+                );
+              }
               const current = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Button

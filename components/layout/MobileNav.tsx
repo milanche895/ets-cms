@@ -10,7 +10,9 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
+import { SoonBadge } from "@/components/common/SoonBadge";
 import { ScriptToggle } from "@/components/script/ScriptToggle";
+import { isComingSoon } from "@/lib/coming-soon";
 import type { NavItem } from "@/types/content";
 
 type MobileNavProps = {
@@ -41,11 +43,18 @@ export function MobileNav({ open, onClose, items, schoolName }: MobileNavProps) 
         </Box>
         <Divider />
         <List>
-          {items.map((item) => (
-            <ListItemButton key={item.href} component={Link} href={item.href} onClick={onClose}>
-              <ListItemText primary={item.label} />
-            </ListItemButton>
-          ))}
+          {items.map((item) =>
+            isComingSoon(item.href) ? (
+              <ListItemButton key={item.href} disabled>
+                <ListItemText primary={item.label} />
+                <SoonBadge />
+              </ListItemButton>
+            ) : (
+              <ListItemButton key={item.href} component={Link} href={item.href} onClick={onClose}>
+                <ListItemText primary={item.label} />
+              </ListItemButton>
+            ),
+          )}
         </List>
       </Box>
     </Drawer>

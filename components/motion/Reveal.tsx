@@ -44,21 +44,39 @@ export function Reveal({ children, delay = 0, variant = "up", fullHeight = false
     return () => observer.disconnect();
   }, []);
 
+  // Посматра се увек неисечен спољни елемент (потпуно исечен елемент се никад не сматра видљивим,
+  // па се слике у њему не би ни учитале). Сечење ради само унутрашњи омотач.
+  const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+
   return (
     <Box
       ref={ref}
       sx={[
         {
           height: fullHeight ? "100%" : undefined,
-          ...(shown
-            ? { opacity: 1, transform: "none", clipPath: variant === "clip" ? "inset(0 0 0 0)" : undefined }
-            : hidden[variant]),
-          transition: `opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+          ...(variant === "clip"
+            ? {}
+            : {
+                ...(shown ? { opacity: 1, transform: "none" } : hidden[variant]),
+                transition: `opacity 0.8s ${ease} ${delay}s, transform 0.8s ${ease} ${delay}s`,
+              }),
         },
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
       ]}
     >
-      {children}
+      {variant === "clip" ? (
+        <Box
+          sx={{
+            height: "100%",
+            clipPath: shown ? "inset(0 0 0 0)" : "inset(0 0 92% 0)",
+            transition: `clip-path 1s ${ease} ${delay}s`,
+          }}
+        >
+          {children}
+        </Box>
+      ) : (
+        children
+      )}
     </Box>
   );
 }

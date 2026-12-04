@@ -8,7 +8,9 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { SchoolLogo } from "@/components/common/SchoolLogo";
+import { SoonBadge } from "@/components/common/SoonBadge";
 import { TextLink } from "@/components/common/TextLink";
+import { isComingSoon } from "@/lib/coming-soon";
 import { phoneHref } from "@/lib/format";
 import type { NavItem, SiteSettings } from "@/types/content";
 import type { ReactElement } from "react";
@@ -76,11 +78,18 @@ export function Footer({ site, navigation }: FooterProps) {
           <Box>
             <Typography sx={{ fontWeight: 800, mb: 1.5 }}>Брзи линкови</Typography>
             <Stack spacing={0.75}>
-              {navigation.map((item) => (
-                <TextLink key={item.href} href={item.href}>
-                  {item.label}
-                </TextLink>
-              ))}
+              {navigation.map((item) =>
+                isComingSoon(item.href) ? (
+                  <Typography key={item.href} variant="body2" sx={{ opacity: 0.6, cursor: "default" }}>
+                    {item.label}
+                    <SoonBadge />
+                  </Typography>
+                ) : (
+                  <TextLink key={item.href} href={item.href}>
+                    {item.label}
+                  </TextLink>
+                ),
+              )}
             </Stack>
           </Box>
 
